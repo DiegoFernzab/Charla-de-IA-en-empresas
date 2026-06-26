@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Foro IA 2026 — Empresas Agénticas | Universidad de los Andes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #211c2e;
+    --ink-soft: #534b66;
+    --paper: #f7f4ee;
+    --paper-raised: #fffdf9;
+    --violet: #5b3ea8;
+    --violet-deep: #2c1f4d;
+    --violet-glow: #8a6fd1;
+    --rappi: #ff5a36;
+    --rappi-deep: #c23f22;
+    --nu: #6928e0;
+    --globant: #00b2a9;
+    --line: rgba(33, 28, 46, 0.12);
+    --line-strong: rgba(33, 28, 46, 0.22);
+
+    --serif: "Newsreader", serif;
+    --sans: "IBM Plex Sans", sans-serif;
+    --mono: "IBM Plex Mono", monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* texture: faint paper grain */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.025;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode: multiply;
+  }
+
+  a { color: inherit; }
+
+  ::selection { background: var(--violet-glow); color: white; }
+
+  .container {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  /* ============ NAV ============ */
+  .toc-rail {
+    position: fixed;
+    top: 0; left: 0;
+    height: 100vh;
+    width: 84px;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    border-right: 1px solid var(--line);
+    background: rgba(247, 244, 238, 0.85);
+    backdrop-filter: blur(6px);
+  }
+  .toc-rail a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+    opacity: 0.45;
+    transition: opacity .25s ease, transform .25s ease;
+  }
+  .toc-rail a:hover { opacity: 1; transform: translateX(3px); }
+  .toc-rail .num {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.05em;
+  }
+  .toc-rail .dot {
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    border: 1.5px solid var(--ink);
+    transition: background .25s ease;
+  }
+  .toc-rail a.s1 .dot { border-color: var(--violet); }
+  .toc-rail a.s2 .dot { border-color: var(--rappi-deep); }
+  .toc-rail a.s3 .dot { border-color: var(--globant); }
+  .toc-rail a.s4 .dot { border-color: var(--nu); }
+  .toc-rail a.s1:hover .dot { background: var(--violet); }
+  .toc-rail a.s2:hover .dot { background: var(--rappi-deep); }
+  .toc-rail a.s3:hover .dot { background: var(--globant); }
+  .toc-rail a.s4:hover .dot { background: var(--nu); }
+
+  .with-rail { margin-left: 84px; }
+
+  @media (max-width: 860px) {
+    .toc-rail { display: none; }
+    .with-rail { margin-left: 0; }
+  }
+
+  /* ============ HERO ============ */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    background: var(--violet-deep);
+    color: var(--paper-raised);
+    padding: 80px 0 60px;
+  }
+
+  .hero-bg-spectrum {
+    position: absolute;
+    inset: 0;
+    opacity: 0.5;
+  }
+
+  .hero .container { position: relative; z-index: 2; }
+
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 12.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--violet-glow);
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 28px; height: 1px;
+    background: var(--violet-glow);
+  }
+
+  h1.hero-title {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(42px, 7vw, 92px);
+    line-height: 0.98;
+    letter-spacing: -0.01em;
+    max-width: 980px;
+  }
+  h1.hero-title em {
+    font-style: italic;
+    font-weight: 500;
+    color: var(--violet-glow);
+  }
+
+  .hero-sub {
+    margin-top: 28px;
+    max-width: 560px;
+    font-size: 18px;
+    color: rgba(247,244,238,0.78);
+    font-weight: 400;
+  }
+
+  .hero-meta {
+    margin-top: 56px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    color: rgba(247,244,238,0.55);
+    letter-spacing: 0.04em;
+  }
+  .hero-meta strong {
+    display: block;
+    font-family: var(--sans);
+    font-size: 14px;
+    color: var(--paper-raised);
+    font-weight: 500;
+    margin-top: 4px;
+    letter-spacing: 0;
+  }
+
+  .scroll-cue {
+    position: absolute;
+    bottom: 36px; left: 32px;
+    display: flex; align-items: center; gap: 10px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: rgba(247,244,238,0.45);
+    letter-spacing: 0.08em;
+  }
+  .scroll-cue .line { width: 1px; height: 28px; background: rgba(247,244,238,0.3); position: relative; overflow: hidden; }
+  .scroll-cue .line::after {
+    content: ""; position: absolute; top: -100%; left: 0; width: 100%; height: 100%;
+    background: var(--violet-glow);
+    animation: scrollDown 1.8s infinite ease-in-out;
+  }
+  @keyframes scrollDown { 0% { top: -100%; } 60% { top: 100%; } 100% { top: 100%; } }
+
+  /* ============ SPECTRUM MOTIF ============ */
+  .spectrum-block {
+    padding: 100px 0;
+    background: var(--paper-raised);
+    border-bottom: 1px solid var(--line);
+  }
+  .spectrum-label {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 18px;
+  }
+  .spectrum-title {
+    font-family: var(--serif);
+    font-size: clamp(28px, 3.6vw, 42px);
+    font-weight: 500;
+    max-width: 760px;
+    margin-bottom: 48px;
+  }
+  .spectrum-bar-wrap { position: relative; padding: 40px 0 70px; }
+  .spectrum-bar {
+    height: 6px;
+    border-radius: 4px;
+    background: linear-gradient(90deg, #2c1f4d 0%, #5b3ea8 50%, #c44d8b 100%);
+    position: relative;
+  }
+  .spectrum-marker {
+    position: absolute;
+    top: -10px;
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    background: var(--paper-raised);
+    border: 3px solid var(--violet);
+    box-shadow: 0 4px 14px rgba(91,62,168,0.35);
+  }
+  .spectrum-marker.mid { left: 50%; transform: translateX(-50%); }
+  .spectrum-endpoints { display: flex; justify-content: space-between; margin-top: 16px; }
+  .spectrum-endpoint { max-width: 260px; }
+  .spectrum-endpoint.right { text-align: right; }
+  .spectrum-endpoint h4 { font-family: var(--serif); font-size: 20px; font-weight: 600; margin-bottom: 6px; }
+  .spectrum-endpoint p { font-size: 14.5px; color: var(--ink-soft); }
+  .spectrum-mid-label {
+    position: absolute; top: 26px; left: 50%; transform: translateX(-50%);
+    text-align: center; width: 280px;
+  }
+  .spectrum-mid-label h4 { font-family: var(--serif); font-size: 22px; font-weight: 600; color: var(--violet); }
+  .spectrum-mid-label p { font-size: 13.5px; color: var(--ink-soft); margin-top: 4px; }
+
+  /* ============ SPEAKER SECTIONS ============ */
+  .speaker-section {
+    padding: 120px 0 100px;
+    position: relative;
+    border-bottom: 1px solid var(--line);
+  }
+  .speaker-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 80px;
+    align-items: end;
+  }
+  .speaker-tag {
+    font-family: var(--mono);
+    font-size: 12.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 100px;
+    display: inline-block;
+    margin-bottom: 24px;
+    border: 1px solid currentColor;
+  }
+  .speaker-name {
+    font-family: var(--serif);
+    font-size: clamp(36px, 5vw, 58px);
+    font-weight: 600;
+    line-height: 1.04;
+    letter-spacing: -0.01em;
+  }
+  .speaker-role {
+    margin-top: 14px;
+    font-size: 16px;
+    color: var(--ink-soft);
+    max-width: 480px;
+  }
+  .speaker-thesis {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(20px, 2.6vw, 26px);
+    line-height: 1.4;
+    color: var(--ink-soft);
+    border-left: 2px solid var(--line-strong);
+    padding-left: 28px;
+  }
+
+  .s1 .speaker-tag { color: var(--violet); }
+  .s2 .speaker-tag { color: var(--rappi-deep); }
+  .s3 .speaker-tag { color: var(--globant); }
+  .s4 .speaker-tag { color: var(--nu); }
+
+  /* content blocks */
+  .block { max-width: 740px; margin: 0 0 64px; }
+  .block.wide { max-width: 100%; }
+  .block h3 {
+    font-family: var(--serif);
+    font-size: 28px;
+    font-weight: 600;
+    margin-bottom: 18px;
+    letter-spacing: -0.005em;
+  }
+  .block h4 {
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-soft);
+    margin: 28px 0 12px;
+  }
+  .block p { font-size: 16.5px; margin-bottom: 16px; color: var(--ink); }
+  .block p.lede { font-size: 18px; color: var(--ink-soft); }
+  .block ul, .block ol { margin: 0 0 18px 0; padding-left: 0; list-style: none; }
+  .block li {
+    font-size: 16px;
+    margin-bottom: 12px;
+    padding-left: 26px;
+    position: relative;
+  }
+  .block li::before {
+    content: "—";
+    position: absolute; left: 0;
+    color: var(--ink-soft);
+  }
+
+  .section-number-label {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink-soft);
+    letter-spacing: 0.08em;
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  /* case card */
+  .case-card {
+    background: var(--paper-raised);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 36px 40px;
+    margin-bottom: 28px;
+    position: relative;
+  }
+  .case-card::before {
+    content: "";
+    position: absolute; top: 0; left: 0; bottom: 0;
+    width: 4px;
+    background: var(--violet);
+    border-radius: 4px 0 0 4px;
+  }
+  .s2 .case-card::before { background: var(--rappi); }
+  .s3 .case-card::before { background: var(--globant); }
+  .s4 .case-card::before { background: var(--nu); }
+
+  .case-card .case-label {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-soft);
+    margin-bottom: 10px;
+  }
+  .case-card h5 {
+    font-family: var(--serif);
+    font-size: 23px;
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+  .case-card p { font-size: 15.5px; }
+  .case-card p:last-child { margin-bottom: 0; }
+
+  /* two-col grid */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-bottom: 28px; }
+  @media (max-width: 760px) { .grid-2 { grid-template-columns: 1fr; } }
+
+  /* stat strip */
+  .stat-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    margin-bottom: 40px;
+  }
+  .stat {
+    background: var(--paper-raised);
+    padding: 28px 24px;
+  }
+  .stat .num {
+    font-family: var(--serif);
+    font-size: 36px;
+    font-weight: 600;
+    color: var(--violet);
+  }
+  .s2 .stat .num { color: var(--rappi-deep); }
+  .s3 .stat .num { color: var(--globant); }
+  .s4 .stat .num { color: var(--nu); }
+  .stat .label { font-size: 13px; color: var(--ink-soft); margin-top: 6px; line-height: 1.35; }
+
+  /* quote / pull */
+  .pull-quote {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(22px, 3vw, 30px);
+    line-height: 1.45;
+    color: var(--ink);
+    padding: 8px 0 8px 32px;
+    border-left: 3px solid var(--violet);
+    margin: 48px 0;
+    max-width: 760px;
+  }
+  .s2 .pull-quote { border-left-color: var(--rappi); }
+  .s3 .pull-quote { border-left-color: var(--globant); }
+  .s4 .pull-quote { border-left-color: var(--nu); }
+
+  /* definition / glossary box */
+  .def-box {
+    background: var(--violet-deep);
+    color: var(--paper-raised);
+    border-radius: 4px;
+    padding: 32px 36px;
+    margin-bottom: 28px;
+  }
+  .def-box .term {
+    font-family: var(--mono);
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    color: var(--violet-glow);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .def-box p { color: rgba(247,244,238,0.88); font-size: 15.5px; margin-bottom: 0; }
+
+  /* numbered list with big numbers (process) */
+  .process-list { margin-bottom: 32px; }
+  .process-item {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 20px;
+    padding: 22px 0;
+    border-top: 1px solid var(--line);
+  }
+  .process-item:first-child { border-top: none; }
+  .process-item .pnum {
+    font-family: var(--serif);
+    font-size: 28px;
+    font-weight: 500;
+    color: var(--line-strong);
+  }
+  .process-item h6 { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
+  .process-item p { font-size: 15px; color: var(--ink-soft); margin-bottom: 0; }
+
+  /* warning / risk callout */
+  .risk-box {
+    background: #fff8f0;
+    border: 1px solid #e8c9a3;
+    border-radius: 4px;
+    padding: 26px 32px;
+    margin-bottom: 24px;
+  }
+  .risk-box .risk-label {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #b5651d;
+    margin-bottom: 8px;
+  }
+  .risk-box p { font-size: 15px; margin-bottom: 12px; }
+  .risk-box p:last-child { margin-bottom: 0; }
+
+  /* table styled */
+  table.compare {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 32px;
+    font-size: 15px;
+  }
+  table.compare th, table.compare td {
+    text-align: left;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--line);
+  }
+  table.compare th {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-soft);
+    font-weight: 500;
+  }
+  table.compare td.highlight { color: var(--violet); font-weight: 600; }
+
+  /* pyramid (12 rules) */
+  .pyramid-wrap { margin: 40px 0 56px; }
+  .pyramid-cat {
+    margin-bottom: 4px;
+  }
+  .pyramid-cat-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--ink-soft);
+    margin-bottom: 8px;
+  }
+  .pyramid-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--paper-raised);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    padding: 12px 18px;
+    margin-bottom: 6px;
+  }
+  .pyramid-row .pn {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: white;
+    background: var(--violet);
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .pyramid-row .pt { font-size: 15px; font-weight: 500; }
+  .pyramid-group { margin-bottom: 22px; }
+
+  /* autonomy levels */
+  .autonomy-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  @media (max-width: 760px) { .autonomy-grid { grid-template-columns: 1fr 1fr; } }
+  .autonomy-card {
+    background: var(--paper-raised);
+    border: 1px solid var(--line);
+    padding: 24px 20px;
+    border-radius: 4px;
+  }
+  .autonomy-card .level-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--nu);
+    margin-bottom: 10px;
+  }
+  .autonomy-card h6 { font-family: var(--serif); font-size: 19px; font-weight: 600; margin-bottom: 8px; }
+  .autonomy-card p { font-size: 13.5px; color: var(--ink-soft); margin: 0; }
+
+  /* footer */
+  .colophon {
+    background: var(--violet-deep);
+    color: rgba(247,244,238,0.6);
+    padding: 80px 0 50px;
+    font-size: 14px;
+  }
+  .colophon h5 {
+    font-family: var(--serif);
+    color: var(--paper-raised);
+    font-size: 24px;
+    font-weight: 500;
+    margin-bottom: 18px;
+  }
+  .colophon .cols { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 50px; }
+  @media (max-width: 760px) { .colophon .cols { grid-template-columns: 1fr; gap: 30px; } }
+  .colophon ul { list-style: none; }
+  .colophon li { margin-bottom: 8px; }
+  .colophon a { text-decoration: none; opacity: 0.85; }
+  .colophon a:hover { opacity: 1; text-decoration: underline; }
+  .colophon .label { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--violet-glow); margin-bottom: 14px; }
+
+  .unclear-note {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-soft);
+    background: rgba(91,62,168,0.07);
+    padding: 3px 9px;
+    border-radius: 100px;
+    margin-left: 8px;
+    vertical-align: middle;
+  }
+
+  @media (max-width: 760px) {
+    .speaker-header { grid-template-columns: 1fr; gap: 24px; }
+    .grid-2 { grid-template-columns: 1fr; }
+    .case-card { padding: 28px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="toc-rail">
+  <a href="#jorge" class="s1"><span class="dot"></span><span class="num">01</span></a>
+  <a href="#bernardo" class="s2"><span class="dot"></span><span class="num">02</span></a>
+  <a href="#carlos" class="s3"><span class="dot"></span><span class="num">03</span></a>
+  <a href="#nu" class="s4"><span class="dot"></span><span class="num">04</span></a>
+</nav>
+
+<div class="with-rail">
+
+  <header class="hero">
+    <div class="container">
+      <p class="eyebrow">Foro IA 2026 · Universidad de los Andes, Bogotá</p>
+      <h1 class="hero-title">Empresas <em>agénticas:</em><br>del determinismo a la confianza</h1>
+      <p class="hero-sub">Memoria de cuatro charlas sobre cómo las organizaciones están adoptando agentes de inteligencia artificial — y los problemas reales, costosos y a veces legales, que esa adopción ha dejado al descubierto.</p>
+      <div class="hero-meta">
+        <div>Conferencistas<strong>4</strong></div>
+        <div>Sede<strong>Facultad de Ingeniería, Uniandes</strong></div>
+        <div>Eje central<strong>Determinismo · Probabilidad · Gobierno</strong></div>
+      </div>
+    </div>
+    <div class="scroll-cue"><span class="line"></span>Desplázate</div>
+  </header>
+
+  <section class="spectrum-block">
+    <div class="container">
+      <p class="spectrum-label">El hilo conductor de las cuatro charlas</p>
+      <h2 class="spectrum-title">Ningún conferencista defendió un extremo. Los cuatro, desde industrias distintas, llegaron al mismo punto medio.</h2>
+      <div class="spectrum-bar-wrap">
+        <div class="spectrum-bar"></div>
+        <div class="spectrum-marker mid"></div>
+        <div class="spectrum-mid-label">
+          <h4>Semideterminismo</h4>
+          <p>Agentes con barreras de control (guardrails) y revisión humana en los puntos críticos</p>
+        </div>
+        <div class="spectrum-endpoints">
+          <div class="spectrum-endpoint">
+            <h4>Determinismo</h4>
+            <p>Reglas fijas, if-else, motores de cálculo. Siempre la misma respuesta para la misma entrada. Riesgo bajo, cero autonomía.</p>
+          </div>
+          <div class="spectrum-endpoint right">
+            <h4>Probabilidad pura</h4>
+            <p>Texto plano al LLM, sin control, ejecución autónoma sin revisión. Riesgo alto: alucinaciones, sesgos, decisiones sin trazabilidad.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="speaker-section s1" id="jorge">
+    <div class="container">
+      <div class="speaker-header">
+        <div>
+          <span class="speaker-tag">01 · Gobierno y arquitectura de agentes</span>
+          <h2 class="speaker-name">Jorge Arias</h2>
+          <p class="speaker-role">Arquitectura de empresas autónomas, marcos de gobierno y el framework de las 12 reglas de la transformación agéntica.</p>
+        </div>
+        <p class="speaker-thesis">"El problema, si vamos a hablar, no es de tecnología. Es de gobierno, de marcos, de framework."</p>
+      </div>
+
+      <div class="block">
+        <span class="section-number-label">Por qué empezar con casos de terror</span>
+        <h3>Cuando el agente decide por su cuenta, la empresa responde por él</h3>
+        <p class="lede">Jorge abrió con dos casos reales para plantear el problema central de los agentes autónomos: ¿quién se hace responsable cuando un agente toma una decisión que excede sus políticas?</p>
+      </div>
+
+      <div class="case-card">
+        <p class="case-label">Caso real — Air Canada</p>
+        <h5>El reembolso que el agente sí podía prometer, pero la empresa no quería pagar</h5>
+        <p>Un agente de servicio al cliente de Air Canada atendió a una persona que había perdido a un familiar y necesitaba cambiar su tiquete o solicitar un reembolso. El agente, de manera autónoma, tomó la decisión de entregar un reembolso superior a lo que permitían las políticas de la empresa.</p>
+        <p>Cuando el cliente fue a reclamarlo, la aerolínea le dijo que ese beneficio no existía. El caso llegó a un tribunal, que falló que la empresa era responsable de lo que su agente había prometido — exactamente como si hubiera sido un empleado humano.</p>
+      </div>
+
+      <div class="case-card">
+        <p class="case-label">Caso real — Estado de Nueva York</p>
+        <h5>Un chatbot tipo cámara de comercio que recomendó no seguir la ley</h5>
+        <p>Nueva York implementó un agente para resolver dudas ciudadanas sobre temas de comercio, funcionando como una especie de cámara de comercio digital. En una de sus conversaciones, el chatbot recomendó no seguir una norma fiscal — es decir, sugirió evadir un pago de impuestos, contradiciendo la propia ley que debía representar.</p>
+        <p>El mismo dilema que Air Canada: nadie había definido qué pasa cuando el agente, hablando en nombre de la institución, dice algo que la institución nunca habría autorizado.</p>
+      </div>
+
+      <p class="unclear-note">⚠ Fragmento no claro en grabación: pasaje sobre permisos de superusuario.</p>
+      <div class="block">
+        <h4>El riesgo del superusuario</h4>
+        <p>Jorge advirtió sobre un patrón frecuente en las organizaciones: cuando un agente se configura y corre con los mismos permisos de superusuario que tiene la persona que lo programó, ese agente hereda automáticamente visibilidad total sobre bases de datos y sistemas — sin que nadie lo haya decidido explícitamente. Es un riesgo serio de seguridad, y la recomendación es clara: los permisos de los agentes deben definirse y limitarse de forma independiente, nunca heredarse sin control.</p>
+      </div>
+
+      <div class="risk-box">
+        <p class="risk-label">Advertencia — Texto plano hacia los LLMs</p>
+        <p>Subir información sensible directamente a un LLM en texto plano (hojas de cálculo con estrategia de ventas, descuentos negociados por cliente, datos confidenciales) significa que esos datos pueden usarse para entrenar o refinar el modelo del proveedor. La política que debe configurarse para evitarlo se llama <strong>Zero Data Retention</strong> — cero retención de datos — disponible tanto en Anthropic, como en OpenAI y Gemini.</p>
+      </div>
+
+      <div class="block">
+        <span class="section-number-label">El espectro determinismo–probabilidad</span>
+        <h3>Por qué un LLM nunca da la misma respuesta dos veces</h3>
+        <p>Las respuestas de un modelo de lenguaje son inherentemente probabilísticas, nunca deterministas. Pedirle a un sistema de reconocimiento facial "¿es esta la foto de Jorge?" no produce una certeza absoluta — produce una probabilidad: 52%, 90%, nunca 100%.</p>
+        <p>Este problema se agrava porque los modelos no son estáticos: se actualizan constantemente con nuevos datos, lo que añade todavía más aleatoriedad. Una cosa sería que los datos del modelo quedaran congelados y uno hiciera la misma pregunta veinte veces — ahí al menos se podría calibrar el algoritmo. Pero cuando el LLM se refresca cada minuto, entrena con datos nuevos constantemente, y la aleatoriedad del sistema crece con él.</p>
+      </div>
+
+      <table class="compare">
+        <tr><th>Nivel de riesgo</th><th>Tipo de sistema</th><th>Comportamiento</th></tr>
+        <tr><td>Bajo</td><td>Motores de reglas, calculadoras, código ejecutado con <em>if-else</em></td><td>Misma respuesta siempre, dados los mismos datos de entrada</td></tr>
+        <tr><td class="highlight">Medio — el punto buscado</td><td class="highlight">Semideterminismo con guardrails</td><td class="highlight">Probabilidad controlada con fuentes confiables y barreras de control</td></tr>
+        <tr><td>Alto</td><td>Generación en texto plano sin control, ejecución autónoma</td><td>Alucinaciones, sin barreras, sin trazabilidad</td></tr>
+      </table>
+
+      <div class="block">
+        <h4>Qué es un agente, paso a paso</h4>
+        <p>Un agente no recibe una pregunta — recibe un <strong>objetivo</strong>. Ejemplo: "quiero comprar 1000 unidades del producto X". A partir de ahí, el agente:</p>
+      </div>
+
+      <div class="process-list">
+        <div class="process-item">
+          <span class="pnum">01</span>
+          <div><h6>Recibe el objetivo</h6><p>No una instrucción paso a paso, sino la meta final que hay que lograr.</p></div>
+        </div>
+        <div class="process-item">
+          <span class="pnum">02</span>
+          <div><h6>Particiona el objetivo en tareas pequeñas</h6><p>Descompone la meta en pasos ejecutables y revisa las dependencias entre ellos.</p></div>
+        </div>
+        <div class="process-item">
+          <span class="pnum">03</span>
+          <div><h6>Complementa el contexto con RAG</h6><p><em>Retrieval Augmented Generation</em>: el agente decide si el prompt original es suficiente o si necesita enriquecerlo con datos del negocio — por ejemplo, dónde está basado el cliente, qué descuento tiene autorizado, dónde compra más — usando fuentes de datos confiables.</p></div>
+        </div>
+        <div class="process-item">
+          <span class="pnum">04</span>
+          <div><h6>Genera un plan y lo ejecuta</h6><p>El LLM procesa el contexto enriquecido y sugiere un plan: crear el pedido en el CRM, despachar la operación en inventario y logística, y entregar en el destino final.</p></div>
+        </div>
+        <div class="process-item">
+          <span class="pnum">05</span>
+          <div><h6>Usa herramientas e integra sistemas</h6><p>El agente necesita capacidad de integración con diferentes sistemas para poder ejecutar — no solo "pensar" la respuesta.</p></div>
+        </div>
+        <div class="process-item">
+          <span class="pnum">06</span>
+          <div><h6>Autorreflexiona y mantiene memoria</h6><p>Idealmente, el agente revisa si lo que respondió es correcto y mantiene memoria de corto y mediano plazo. Jorge advirtió que muchos agentes de primera generación no autorreflexionan lo suficiente.</p></div>
+        </div>
+      </div>
+
+      <div class="pull-quote">"Si un agente toma una decisión diferente cada vez que enfrenta la misma situación, no tenemos un producto de software — tenemos un ticket de lotería."</div>
+
+      <div class="case-card">
+        <p class="case-label">Caso real — Migración a agentes con 92% de asertividad</p>
+        <h5>Por qué una empresa decidió quedarse con humanos</h5>
+        <p>Una compañía tenía un proceso 100% determinístico: un humano colocaba el pedido, otro validaba las condiciones comerciales en el CRM, otro revisaba inventario, otro gestionaba la logística y despachaba. Funcionaba al 100%.</p>
+        <p>Migraron ese proceso a un modelo de agentes. Tras mucha ingeniería, el resultado fue <strong>92% de asertividad</strong> — un número que, presentado aislado, suena excelente. Pero significa que de 1000 pedidos, 80 fallarán. Esos 80 fallos pueden representar fácilmente una caída de hasta 12 puntos en el margen operacional de la empresa.</p>
+        <p>La conclusión del cliente fue contundente: el valor de negocio no estaba ahí. Prefería seguir trabajando con humanos antes que asumir ese riesgo, sin importar cuánta ingeniería hubiera detrás.</p>
+      </div>
+
+      <div class="block">
+        <h4>El problema se multiplica con cada agente que se encadena</h4>
+        <p>Cuando varios agentes colaboran entre sí —la idea del "súper agente"— cada uno trae su propia tasa de acierto. Si el primer agente tiene 92% de asertividad y delega en un segundo agente que también tiene 92%, las probabilidades se multiplican: 92% × 92% × 92%... Cada eslabón adicional reduce la confiabilidad total del sistema. Por eso la primera regla de cualquier transformación agéntica tiene que ser la <strong>confianza</strong>: las empresas necesitan sentirse seguras de que delegar en máquinas no va a salir mal, porque al final del día todo termina limpiándose (o pagándose) en algún lugar.</p>
+      </div>
+
+      <div class="block">
+        <span class="section-number-label">Los problemas de fondo</span>
+        <h3>Por qué alucinan los modelos</h3>
+        <ul>
+          <li><strong>RAG mal armado.</strong> Si el contexto que se le agrega al prompt viene de fuentes no confiables, el modelo arrastra ese error.</li>
+          <li><strong>Datos de baja calidad.</strong> El LLM no siempre tiene datos con la madurez que el plan de ejecución necesita.</li>
+          <li><strong>Sesgos sin validar.</strong> Si un agente de servicio al cliente da una respuesta malintencionada o maltrata a un cliente, ¿quién validó esa respuesta antes de que saliera?</li>
+          <li><strong>Falta de transparencia.</strong> Muchas plataformas de agentes funcionan como caja negra: nadie puede ver gráficamente cómo razonó el agente para llegar a su conclusión.</li>
+          <li><strong>Soberanía de datos.</strong> Por ejemplo, datos de clientes en Brasil que terminan procesándose en servidores de Estados Unidos — un problema regulatorio cada vez más relevante en América Latina.</li>
+          <li><strong>No está claro cuándo escalar a un humano.</strong> En temas de precios, descuentos, dinero o cumplimiento regulatorio, el agente debería saber que el siguiente paso es escalar la decisión a una persona para que la apruebe — sin importar cuán automatizado esté el resto del proceso.</li>
+        </ul>
+      </div>
+
+      <div class="block">
+        <span class="section-number-label">La solución: semideterminismo</span>
+        <h3>Construir el punto medio, no elegir un extremo</h3>
+        <p>La salida que propuso Jorge no es volver al determinismo puro ni resignarse a la probabilidad sin control. Es construir <strong>semideterminismo</strong>: una arquitectura donde el agente tiene libertad para razonar y tomar caminos distintos para llegar al mismo objetivo, pero rodeada de suficientes herramientas y barreras de control (<em>guardrails</em>) para gobernar esa respuesta y controlar la ejecución en los distintos sistemas.</p>
+        <p>Esto se traduce en una capa de <strong>guardrails</strong> — controles por software — combinada con <strong>human in the middle</strong>: cuando una decisión implica un marco regulatorio o temas financieros, el flujo se detiene y pasa por un rol humano que aprueba o rechaza antes de continuar. Jorge fue explícito: así se habría evitado el problema del reembolso no autorizado en Air Canada, y así se habría evitado el problema regulatorio del chatbot en Nueva York. En el caso de fuga de datos confidenciales, bastaba con que la empresa hiciera un enmascaramiento o anonimización de los datos antes de enviarlos al LLM.</p>
+      </div>
+
+      <div class="block wide">
+        <span class="section-number-label">El framework</span>
+        <h3>Las 12 reglas de la transformación agéntica</h3>
+        <p class="lede">Un blueprint para construir empresas agénticas inteligentes, confiables y orientadas a resultados, organizado en seis categorías que se construyen una sobre la otra, como una pirámide.</p>
+      </div>
+
+      <div class="pyramid-wrap">
+        <div class="pyramid-group">
+          <p class="pyramid-cat-label">Fundación y datos · Reglas 1–2</p>
+          <div class="pyramid-row"><span class="pn">1</span><span class="pt">Linaje unificado de datos</span></div>
+          <div class="pyramid-row"><span class="pn">2</span><span class="pt">Tiempo real (Zero Copy — ir siempre a la fuente, nunca a duplicados en batch)</span></div>
+        </div>
+        <div class="pyramid-group">
+          <p class="pyramid-cat-label">Inteligencia y contexto · Reglas 3–5</p>
+          <div class="pyramid-row"><span class="pn">3</span><span class="pt">Metadatos y semántica</span></div>
+          <div class="pyramid-row"><span class="pn">4</span><span class="pt">Observabilidad</span></div>
+          <div class="pyramid-row"><span class="pn">5</span><span class="pt">Validación adversaria</span></div>
+        </div>
+        <div class="pyramid-group">
+          <p class="pyramid-cat-label">Arquitectura y seguridad · Reglas 6–8</p>
+          <div class="pyramid-row"><span class="pn">6</span><span class="pt">Razonamiento</span></div>
+          <div class="pyramid-row"><span class="pn">7</span><span class="pt">Gobernanza</span></div>
+          <div class="pyramid-row"><span class="pn">8</span><span class="pt">Orquestación con guardrails</span></div>
+        </div>
+        <div class="pyramid-group">
+          <p class="pyramid-cat-label">Humano y soberanía · Reglas 9–10</p>
+          <div class="pyramid-row"><span class="pn">9</span><span class="pt">Humano–Agente</span></div>
+          <div class="pyramid-row"><span class="pn">10</span><span class="pt">Soberanía</span></div>
+        </div>
+        <div class="pyramid-group">
+          <p class="pyramid-cat-label">Resultados y confianza · Reglas 11–12</p>
+          <div class="pyramid-row"><span class="pn">11</span><span class="pt">Resultados</span></div>
+          <div class="pyramid-row"><span class="pn">12</span><span class="pt">Confianza</span></div>
+        </div>
+      </div>
+
+      <div class="block">
+        <h4>Capa por capa, según Jorge</h4>
+        <p><strong>Fundación de datos.</strong> Hay que trabajar con datos gobernados, con un linaje unificado, así sea un solo origen de datos válidos. Un error frecuente en las organizaciones: tener el dato en Snowflake, Databricks o similar, y simplemente duplicarlo con extracciones en lote (batch) para alimentar la capa de agentes. Ese es un error grave, porque cuando alguien actualiza el data lake, esas copias quedan desincronizadas. Por eso el modelo correcto se llama <strong>Zero Copy</strong>: ir siempre en tiempo real a la fuente, nunca a una imagen en batch — porque una imagen desactualizada es, casi con certeza, una alucinación esperando a pasar.</p>
+      </div>
+
+      <div class="case-card">
+        <p class="case-label">Caso real — Inventario desincronizado</p>
+        <h5>El agente que vendía productos que ya no existían</h5>
+        <p>Un cliente tenía un agente que procesaba pedidos en línea de electrodomésticos. El agente consultaba una base de datos de inventario que se sincronizaba cada 12 horas con la base de datos real del almacén. El resultado: el agente vendía productos que ya no existían en stock, y alucinaba inventario que no estaba ahí. La culpa no era del agente — era un problema de datos. Como dijo Jorge: estos son problemas de gobierno de datos que existían desde mucho antes de la IA generativa; simplemente, ahora la IA los expone y los amplifica.</p>
+      </div>
+
+      <div class="block">
+        <p><strong>Metadatos, observabilidad y validación adversaria.</strong> Antes de poner un agente en producción, hay que entrenarlo (probarlo) asegurando que sus respuestas son válidas, y "entrenarlo en la respuesta inversa" — es decir, ponerlo bajo estrés para ver cómo reacciona. La observabilidad significa que ninguna plataforma de agentes debería ser una caja negra: se debe poder ver el plan de ejecución completo. Esto, insistió Jorge, no es magia — sigue siendo ingeniería pura. Y la capa semántica permite resolver ambigüedades de identidad: si "Jorge Arias" en el CRM es la misma persona que aparece en LinkedIn, o si tiene un rol de comprador o de vendedor — relaciones semánticas entre los datos que dan significado real al contexto.</p>
+        <p><strong>Razonamiento y gobernanza.</strong> Las primeras versiones de los procesadores de agentes simplemente fragmentaban la tarea en pedacitos y los ejecutaban — sin reordenar, sin calcular dependencias, sin detectar tareas duplicadas. Eso hoy es una característica esperable de cualquier plataforma seria. El principio de gobernanza es claro: donde hay temas de dinero o temas legales, se escala a un humano — el famoso <em>human in the middle</em>. Y todo prompt que vaya hacia el LLM debe ir anonimizado, con los datos enmascarados.</p>
+        <p><strong>Soberanía de datos.</strong> En América Latina, países como Brasil y México ya están exigiendo localización de datos y ejecución local. El reto de arquitectura: una plataforma de agentes corriendo en la nube de Amazon en Virginia, pero que tiene que hacer su contexto a través de una solución de datos físicamente localizada en Sao Paulo. Ese tipo de decisiones de diseño no se pueden pasar por alto.</p>
+      </div>
+
+      <div class="pull-quote">"Esto no es Ave María, dame puntería. Hay que volver a las bases de la ingeniería."</div>
+
+      <div class="block">
+        <h4>Los agentes necesitan estructura organizacional, igual que las personas</h4>
+        <p>Cualquier persona dentro de una empresa tiene un usuario, unos permisos, unos roles que le dan acceso a ciertos sistemas y datos. Lo mismo debería aplicar a los agentes: deben tener usuarios, permisos y autorizaciones definidos — no usuarios genéricos con visibilidad total heredada de quien los configuró. Un agente también debe cumplir con el marco ético de la empresa: si el valor central es "customer orientation" y en la primera respuesta el agente maltrata a un cliente, eso es una falla grave de gobierno, no un detalle.</p>
+        <p>Jorge fue enfático en que esto no es "humanizar" a los agentes — es corregir un problema real de ejecución. Si a alguien le incomoda pensar en estructura organizacional para agentes, la alternativa es no usarlos: pero si se van a usar, necesitan permisos y autoridades bien definidas. Son humanos y agentes trabajando en conjunto.</p>
+      </div>
+
+      <div class="block">
+        <span class="section-number-label">Sistema 1 / Sistema 2</span>
+        <h3>Lo que las máquinas todavía no tienen</h3>
+        <p>Citando el libro <em>Pensamiento rápido, pensamiento lento</em>, Jorge describió los dos sistemas del cerebro humano: el <strong>Sistema 2</strong> es el del análisis, el procesamiento de datos, la automatización repetitiva — el que se activa, por ejemplo, al calcular 1400 × 8750. El <strong>Sistema 1</strong> es el reactivo, emocional, el que responde de inmediato cuando alguien dice algo que nos ofende, sin pasar por el análisis.</p>
+        <p>Las máquinas son cada vez más fuertes en el Sistema 2: razonamiento estructurado, velocidad, conocimiento de un área específica. Lo que todavía no tienen es sentido común genuino, pensamiento crítico sobre lo ético y lo moral, autorreflexión real, y estabilidad emocional. Una aplicación de rutas como Waze nunca se ha arrepentido de la ruta que eligió. Un humano sí se arrepiente, y ese arrepentimiento — esa autorreflexión emocional — es, por ahora, terreno exclusivamente humano.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="spectrum-block" style="background: var(--violet-deep); color: var(--paper-raised); border-bottom: none;">
+    <div class="container">
+      <p class="spectrum-label" style="color: var(--violet-glow);">Cierre de Jorge Arias</p>
+      <h2 class="spectrum-title" style="color: var(--paper-raised); max-width: 820px;">"La pregunta no es si vamos a usar agentes. Sí va a haber agentes — pero agentes con cierto nivel de determinismo controlado."</h2>
+      <p style="max-width: 680px; color: rgba(247,244,238,0.78); font-size: 16px; margin-top: 24px;">El nuevo normal no es 100% determinismo ni 100% probabilidad: es un modelo semideterminístico que controla el razonamiento a través de barreras de control. El problema nunca fue tecnológico — es de gobierno, de volver a la ingeniería y a los modelos de madurez. El centro de toda transformación está en las personas: no se olviden del <em>human in the middle</em>. Y la habilidad número uno, de cara al futuro, es la ambitralidad: pensar en presente y futuro al mismo tiempo, sin retroceder lo ya avanzado.</p>
+    </div>
+  </section>
+
+  <section class="speaker-section s2" id="bernardo">
+    <div class="container">
+      <div class="speaker-header">
+        <div>
+          <span class="speaker-tag">02 · Caso real de producción</span>
+          <h2 class="speaker-name">Bernardo Vargas</h2>
+          <p class="speaker-role">Rappi — cómo se construye un agente de diagnóstico de portafolio en una plataforma interna real, con costos, riesgos y arquitectura.</p>
+        </div>
+        <p class="speaker-thesis">"Segmentar las tareas y no construir agentes demasiado robustos: representan mayor riesgo de prompt injection y se vuelven costosos de operar."</p>
+      </div>
+
+      <div class="block">
+        <span class="section-number-label">El problema de negocio</span>
+        <h3>80 marcas por Key Account Manager, y ninguna manera rápida de saber cuál atender primero</h3>
+        <p class="lede">Rappi tiene un equipo de Key Account Managers (KAMs) cuya responsabilidad es asesorar a los restaurantes que venden en la plataforma y ayudarlos a crecer. Cada KAM maneja en promedio <strong>80 marcas</strong>, y debe hacer un proceso de venta consultiva: ayudar al restaurante a navegar el marketplace, fijar precios, ganar visibilidad, definir promociones y retener usuarios mejorando su experiencia operativa.</p>
+      </div>
+
+      <div class="stat-strip">
+        <div class="stat"><div class="num">80</div><div class="label">marcas en promedio por Key Account Manager</div></div>
+        <div class="stat"><div class="num">4</div><div class="label">semanas — ventana de tiempo usada en el diagnóstico de ejemplo</div></div>
+        <div class="stat"><div class="num">3</div><div class="label">agentes especializados en la arquitectura final</div></div>
+      </div>
+
+      <div class="block">
+        <h4>La ruta de trabajo que debería seguir un KAM</h4>
+        <p>Priorizar marcas dentro del portafolio, identificar la causa más probable de que una marca no esté operando bien —¿caída en la demanda? ¿tráfico que no convierte? ¿demoras en la entrega que afectan la recompra? ¿problemas de catálogo, fotos o descripciones?— y comparar contra marcas similares para distinguir si es un problema real o una tendencia del mercado. Todo esto, para poder entregar información accionable que permita decidir los próximos pasos.</p>
+      </div>
+
+      <div class="def-box">
+        <p class="term">Arquitectura propuesta</p>
+        <p>Un <strong>agente orquestador</strong> coordina el flujo completo y ejecuta la recomendación final. Para llegar ahí, consulta a un agente que investiga el portafolio de marcas y revisa los datos básicos, entregándole al orquestador un informe sobre el cual construye la recomendación final para el Key Account Manager.</p>
+      </div>
+
+      <div class="block wide">
+        <span class="section-number-label">La plataforma interna</span>
+        <h3>AgentOS: cómo Rappi construye y gobierna sus propios agentes</h3>
+        <p class="lede">Rappi desarrolló una plataforma interna —AgentOS— donde se puede ver toda la flota de agentes de la compañía organizada por áreas: Contabilidad tiene sus propios agentes para sus funciones, RappiCargo tiene los suyos, así como las áreas de Earnings, fraude y Growth. Existe además una herramienta interna llamada <strong>"Concert"</strong>, que recomienda cuál es el agente más eficiente para una tarea determinada.</p>
+        <p>Un punto que Bernardo subrayó: esta plataforma solamente opera a través de accesos con VPN controladas de Rappi. No es un chatbot abierto de ChatGPT o Gemini, ni un Gem corriendo en Google Workspace — eso existe como servicio aparte, pero no se usa cuando hay que consultar datos sensibles de la organización o conectarse con herramientas internas.</p>
+      </div>
+
+      <div class="case-card">
+        <p class="case-label">Demostración en vivo — Diagnóstico de portafolio</p>
+        <h5>Construyendo un agente desde cero, en la propia plataforma</h5>
+        <p>Bernardo mostró paso a paso cómo se crea un agente en AgentOS: primero se define su identidad (nombre, equipo, si es público o privado dentro de la organización), luego se selecciona una política de modelo —pudiendo elegir entre un modelo más rápido y económico ("balanceado", con equilibrio costo-calidad) o uno más "inteligente" para tareas que requieren mayor razonamiento—, y después se escribe el prompt del sistema, que define la identidad del agente, su rol exacto (coordinar entre especialistas, no inventar definiciones, no usar datos reales de marcas en el ambiente de prueba) y las reglas de presentación de la información, apoyadas en un archivo de contexto tipo Markdown.</p>
+        <p>Finalmente, se eligen las herramientas a las que el agente puede acceder: en este caso, Google Drive (porque un subagente le entrega información a través de Google Sheets), además de Jira, Slack, Gmail, GitHub y Snowflake (la plataforma de administración de datos de Rappi), todo conectado mediante una arquitectura de <strong>MCPs</strong> (Model Context Protocol) que une el negocio con control de seguridad.</p>
+      </div>
+
+      <div class="risk-box">
+        <p class="risk-label">Buena práctica observada en la demo</p>
+        <p>Al consultar datos reales, Bernardo acotó explícitamente la ventana de tiempo de la consulta ("últimas 4 semanas completas") para evitar que el agente accediera a un volumen enorme de datos históricos, lo cual habría disparado el consumo de tokens innecesariamente. Acotar la ventana de tiempo es, según mostró en vivo, una práctica básica pero crítica al conectar agentes a bases de datos reales.</p>
+      </div>
+
+      <div class="block">
+        <h4>Memoria, trazabilidad y tareas programadas</h4>
+        <p>Para esta tarea diaria y repetitiva del KAM, Bernardo activó <strong>memoria de largo plazo</strong> en el agente — aunque señaló que no siempre es necesaria; para alguien llevando un proyecto puntual de desarrollo, puede no aplicar. La plataforma también permite ver la <strong>traza del agente</strong> (cómo pensó, qué pasos siguió) y configurar tareas programadas, de forma que el agente ejecute un prompt determinado automáticamente a una hora específica del día.</p>
+        <p>Los datos mostrados en la demo en vivo eran generados de forma aleatoria, precisamente para no exponer información real de marcas — coherente con el mensaje repetido a lo largo de las cuatro charlas sobre nunca exponer datos sensibles sin control.</p>
+      </div>
+
+      <div class="pull-quote">"Separar el flujo en agentes especializados permite diagnosticar sin exponer información sensible."</div>
+
+      <div class="grid-2">
+        <div class="case-card">
+          <p class="case-label">Agente 1</p>
+          <h5>Orchestrator</h5>
+          <p>Coordina el flujo completo y consolida la recomendación ejecutiva final que recibe el Key Account Manager.</p>
+        </div>
+        <div class="case-card">
+          <p class="case-label">Agente 2</p>
+          <h5>Decline Data Provider</h5>
+          <p>Identifica las marcas con mayor caída año contra año (YoY) y alta participación dentro del portafolio — es decir, dónde realmente vale la pena enfocar la atención.</p>
+        </div>
+      </div>
+      <div class="case-card" style="max-width: calc(50% - 14px);">
+        <p class="case-label">Agente 3</p>
+        <h5>Basics Sheet Provider</h5>
+        <p>Calcula los indicadores básicos, crea la hoja de cálculo correspondiente y devuelve un resumen tratable y accionable.</p>
+      </div>
+
+      <div class="block">
+        <h4>El ejemplo concreto que se mostró en vivo</h4>
+        <p>El prompt usado fue, en esencia: ejecutar el diagnóstico demo del portafolio, pedirle al Decline Data Provider las 10 marcas del portafolio de un KAM (en la demo, un nombre de prueba) con su participación en órdenes y su caída en órdenes año contra año, en una ventana de cuatro semanas completas — y después pedirle al Basics Sheet Provider un chequeo con la información básica para poder tomar decisiones, generando un artefacto (reporte) final que se podía abrir directamente.</p>
+        <p>El resultado fue un diagnóstico real con métricas como caída año contra año en órdenes, participación dentro del portafolio, categoría de la marca, y un semáforo de básicos (tráfico, conversión, disponibilidad de tienda) — con una salida accionable para la siguiente semana: auditar el origen del tráfico, reconfigurar la pauta publicitaria, o mitigar problemas de disponibilidad en tienda.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="speaker-section s3" id="carlos">
+    <div class="container">
+      <div class="speaker-header">
+        <div>
+          <span class="speaker-tag">03 · Tres industrias, tres enfoques</span>
+          <h2 class="speaker-name">Carlos Zambrano</h2>
+          <p class="speaker-role">Globant — director del estudio de Cloud y DevOps. Tres proyectos reales: aerolínea europea, fintech centroamericana y consultora global.</p>
+        </div>
+        <p class="speaker-thesis">"El problema nunca fue la tecnología, fue la decisión. Todas las empresas tienen acceso a los mismos modelos y las mismas APIs."</p>
+      </div>
+
+      <div class="block">
+        <span class="section-number-label">Punto de partida</span>
+        <h3>Tres tipos de empresa, y dónde se sitúa esta charla</h3>
+        <p class="lede">Carlos dividió el panorama en tres tipos de empresas: las que todavía no usan ni nube ni IA, las que están "en transición" — ya operan en la nube y están adoptando IA —, y las nacidas en la era de la IA. Su charla se enfocó deliberadamente en el grupo intermedio, donde dijo que está la mayoría de las organizaciones representadas en el auditorio.</p>
+      </div>
+
+      <div class="stat-strip">
+        <div class="stat"><div class="num">18B</div><div class="label">USD en revenue — aerolínea europea (anónima), 40.500 empleados</div></div>
+        <div class="stat"><div class="num">1B</div><div class="label">USD en revenue — fintech centroamericana (anónima), 400 empleados</div></div>
+        <div class="stat"><div class="num">67B</div><div class="label">USD en revenue — consultora global (anónima), 450.000 empleados</div></div>
+      </div>
+
+      <div class="block">
+        <h4>Primer mensaje: la IA no sustituye las bases de nube</h4>
+        <p>Antes de hablar de IA, Carlos insistió en algo aparentemente obvio: detrás de cualquier aplicación de aerolínea o fintech hay decenas de microservicios corriendo en la nube sobre Kubernetes (tecnología de orquestación de contenedores) — servicios de equipaje, de booking, de manejo del boarding pass, de gestión de asientos, de integraciones regulatorias. En el caso de las fintech: servicios de pagos, de saldo, de bloqueo y desbloqueo de la billetera.</p>
+        <p>Cuando preguntó si alguien reemplazaría toda esa lógica de microservicios por un agente que maneje pagos y otro que consulte saldo directamente, advirtió: la respuesta es no. En estas industrias, el manejo de boarding passes o de transacciones financieras no se le delega a la IA, y no parece que vaya a pasar pronto. La IA está ayudando a las personas a hacer mejor su trabajo en la nube — no reemplazando la infraestructura crítica.</p>
+      </div>
+
+      <div class="pull-quote">"De nada sirve alguien muy experto en IA si no sabe nube básica. Sin esas bases, ¿la IA dónde va a estar?"</div>
+
+      <div class="case-card">
+        <p class="case-label">Caso real — Fintech respaldada por un banco grande</p>
+        <h5>Prevención de delitos financieros (Fin Crimes)</h5>
+        <p>Esta fintech, respaldada por un banco grande y "muy old school" (en palabras de Carlos, en contraste con bancos más modernos como Nubank), decidió enfocar su primer caso de uso de IA generativa en la prevención de delitos financieros: lavado de activos, financiación del terrorismo, fraude financiero, evasión fiscal, corrupción y soborno.</p>
+        <p><strong>Problemas que tenía la empresa:</strong> desde el punto de vista del usuario, rechazos de compras legítimas por sospecha de fraude (Carlos contó su propia anécdota: casi perdió las entradas a un festival por un rechazo equivocado) y procesos lentos que generan mala experiencia. Desde el analista: tareas repetitivas, información contradictoria, exceso de alertas. Desde compliance: multas, auditorías, falta de trazabilidad. Desde lo financiero: costo operativo alto, presupuesto limitado e incapacidad de escalar.</p>
+        <p>El banco tenía <strong>600 personas</strong> dedicadas exclusivamente a crímenes financieros. El objetivo de la automatización era reducir ese número a cerca de 100 — sin que esas personas se reubicaran dentro del banco; se reubicarían en el mercado laboral en general.</p>
+      </div>
+
+      <div class="block">
+        <h4>La arquitectura de FinCrimes</h4>
+        <p>El flujo: se detecta un evento de posible fraude (por ejemplo, una tarjeta clonada usada en un país donde el titular no se encuentra). Un orquestador construido sobre <strong>Apache Airflow</strong> guarda el evento en una base de datos llave-valor de FinCrimes. Un <strong>agente orquestador</strong> toma ese caso, guarda la información en un bucket de auditoría, y se conecta con los modelos de lenguaje a través de un servicio de nube — específicamente, <strong>Agent Core de AWS</strong>. Al final, los resultados le llegan a un investigador humano de FinCrimes.</p>
+        <p>Carlos destacó que Agent Core permite integrar guardrails y controlar todo el flujo independientemente de qué modelo de lenguaje esté detrás — funcionando como un puente reemplazable entre la arquitectura y el LLM. Y fue explícito en un punto que conecta directamente con la charla de Jorge: <strong>siempre hay un humano revisando</strong>. El flujo completo es: detectar el evento, ingestar los datos, iniciar la investigación con recopilación de datos, pasar por un proceso de auditoría y compliance, hacer el análisis con el LLM, presentar resultados, y cerrar con revisión humana.</p>
+      </div>
+
+      <div class="case-card">
+        <p class="case-label">Caso real — Consultora global, 450.000 empleados</p>
+        <h5>Productividad y registro de tiempo en una fuerza laboral masiva</h5>
+        <p>En esta consultora —sin contar contratistas, 450.000 empleados— los problemas eran: registro manual del tiempo sin un proceso estandarizado (dependía de cada contrato y proveedor), falta de priorización de proyectos con criterio, contexto disperso entre Teams, Calendar, Slack, Azure DevOps y Jira, y la necesidad de medir productividad real mientras se mantenía el cumplimiento regulatorio.</p>
+      </div>
+
+      <div class="block wide">
+        <span class="section-number-label">Agentes de productividad y RR.HH.</span>
+        <h3>Cuando la IA puede ver tu calendario, tus correos y tu historial de tareas</h3>
+        <p class="lede">Sobre Azure AI Foundry, Carlos describió un agente orquestador conectado a otros agentes especializados, pensado para centralizar el contexto disperso de cada empleado.</p>
+      </div>
+
+      <div class="process-list">
+        <div class="process-item">
+          <span class="pnum">01</span>
+          <div><h6>Agente de calendario y correo</h6><p>Escanea todos los eventos del calendario, los correos recibidos y enviados.</p></div>
+        </div>
+        <div class="process-item">
+          <span class="pnum">02</span>
+          <div><h6>Agente de compliance</h6><p>Correlaciona esa información con el marco regulatorio de cada país — días de vacaciones, beneficios laborales según la jurisdicción donde está la persona.</p></div>
+        </div>
+        <div class="process-item">
+          <span class="pnum">03</span>
+          <div><h6>Conexión con Salesforce</h6><p>Gestión de ausencias: incapacidades, vacaciones, registro de tiempo actual de cada persona.</p></div>
+        </div>
+        <div class="process-item">
+          <span class="pnum">04</span>
+          <div><h6>Delivery Agent</h6><p>Revisa Jira, Azure DevOps y ServiceNow — todas las plataformas usadas para automatizar el trabajo del día a día.</p></div>
+        </div>
+        <div class="process-item">
+          <span class="pnum">05</span>
+          <div><h6>Reporte centralizado</h6><p>Toda esa información se centraliza y un agente final genera el reporte de productividad.</p></div>
+        </div>
+      </div>
+
+      <div class="risk-box">
+        <p class="risk-label">Lo que esta arquitectura terminó revelando</p>
+        <p>El sistema podía cruzar la estimación de una tarea en Jira (por ejemplo, "cinco días") contra la cantidad real de reuniones que la persona tuvo en su calendario, leer las transcripciones de esas reuniones, y detectar si el contenido de las reuniones correspondía realmente a la tarea reportada. Esto permitió detectar personas mal categorizadas en seniority (alguien catalogado como "senior" que no cumplía con tiempos esperables para ese nivel) — y, en algunos casos, identificar empleados con dos trabajos simultáneos, porque el patrón de tiempo dedicado no correspondía con lo reportado.</p>
+      </div>
+
+      <div class="pull-quote">"Hay muchas personas usando la IA sin validación humana. Eventualmente eso se va a devolver como deuda técnica."</div>
+
+      <div class="block">
+        <h4>Los efectos secundarios que Carlos observa en el mercado laboral tech</h4>
+        <ul>
+          <li><strong>Pull requests sin revisión real.</strong> Cuando un desarrollador genera código con IA y ni siquiera revisa lo que la herramienta sugirió, eso se acumula como deuda técnica que tarde o temprano hay que pagar.</li>
+          <li><strong>Roles que están desapareciendo o cambiando.</strong> Testers manuales y QA, Project Managers (que se vuelven más técnicos o desaparecen porque un agente cubre parte de su función), y Business Analysts — todos con menor demanda.</li>
+          <li><strong>Mayor exigencia para perfiles junior.</strong> Los desarrolladores junior de Java, por ejemplo, están teniendo más dificultad para conseguir espacio; los clientes ahora piden perfiles más completos (que sepan también Angular, que estén certificados en nube).</li>
+          <li><strong>"Reducir personal con IA" es la estrategia más corta — y más cara.</strong> Carlos fue explícito: eventualmente las empresas pueden arrepentirse de esa decisión, pero es una opción que muchas están tomando de todas formas.</li>
+        </ul>
+      </div>
+
+      <div class="block">
+        <h4>Mensaje final de Carlos</h4>
+        <p>El acceso a la tecnología ya no es la barrera — todas las empresas tienen acceso a los mismos modelos y las mismas APIs. La diferencia real está en la decisión de empezar. Y, como en las otras charlas, el mensaje se repite: sin buenos datos, ninguna automatización habría logrado optimizar el costo operativo en los casos que mostró.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="speaker-section s4" id="nu">
+    <div class="container">
+      <div class="speaker-header">
+        <div>
+          <span class="speaker-tag">04 · El banco que ya es una empresa automatizada</span>
+          <h2 class="speaker-name">Nu (Nubank)</h2>
+          <p class="speaker-role">Cómo una compañía que ya nació automatizada usa la IA generativa para ir un paso más allá — y los cinco principios de gobernanza con los que cierra la conferencia.</p>
+        </div>
+        <p class="speaker-thesis">"No estamos transformándonos en una empresa automatizada — ya lo somos. Queremos ver cómo logramos ser aún más eficientes apalancándonos en la IA."</p>
+      </div>
+
+      <div class="block">
+        <span class="section-number-label">El punto de partida</span>
+        <h3>Una compañía construida 100% in-house, sobre datos limpios desde el día uno</h3>
+        <p class="lede">Nu opera a una escala de más de 100 millones de usuarios. La mayoría de su stack tecnológico es propio: usan proveedores como AWS solo para hosting e infraestructura, pero prácticamente el 100% de las aplicaciones y microservicios —miles de ellos— se desarrollan internamente.</p>
+        <p>El conferencista fue enfático en algo que conecta directamente con Jorge y con Carlos: hablando de IA, si no se tiene una buena estructura de datos, buenos modelos de datos y buenos data lakes, es difícil tomar decisiones — con o sin inteligencia artificial. La IA no resuelve un problema de datos; lo que hace es <strong>maximizar</strong> lo que ya existe, para bien o para mal. Si los datos están desordenados, la IA amplifica ese desorden.</p>
+      </div>
+
+      <div class="stat-strip">
+        <div class="stat"><div class="num">135M</div><div class="label">clientes registrados, 83% de ellos activos</div></div>
+        <div class="stat"><div class="num">$7</div><div class="label">costo de adquirir un cliente (la industria bancaria tradicional parte desde $40)</div></div>
+        <div class="stat"><div class="num">&lt;$1</div><div class="label">costo mensual de servir a cada cliente</div></div>
+        <div class="stat"><div class="num">7×</div><div class="label">costos operativos más bajos que la banca tradicional</div></div>
+      </div>
+
+      <div class="block">
+        <h4>El balance que toda empresa busca</h4>
+        <p>El modelo de negocio se resume en dos elementos que se multiplican entre sí —clientes activos × ingreso por cliente activo (ARPA)— menos el costo del servicio. Ese balance permite, a la vez, ofrecer una experiencia radicalmente diferente a los clientes y ser un buen negocio. Y para sostener ese balance a la escala de Nu, la eficiencia tecnológica no es opcional — es la base de todo.</p>
+      </div>
+
+      <div class="block wide">
+        <span class="section-number-label">Las tres fases de adopción</span>
+        <h3>De "todos usando IA" a convertirse en un banco nativo en IA</h3>
+      </div>
+
+      <div class="process-list">
+        <div class="process-item">
+          <span class="pnum">01</span>
+          <div><h6>Fase asistente</h6><p>Cada trabajador —no solo en ingeniería, también en producto, negocio, diseño— accede a herramientas de IA: Claude Code, Claude Chat, toda la suite de Claude, Gemini y otras. La métrica clave en ingeniería: el "tropo de ingeniería" (pull requests promedio por ingeniero o equipo) mejoró 50% en el último año. El foco no fue optimizar costos desde el inicio, sino lograr que todos empezaran a pensar cómo su trabajo cambia con la IA. La mejor forma de aprender es usándola, "ensuciándose las manos".</p></div>
+        </div>
+        <div class="process-item">
+          <span class="pnum">02</span>
+          <div><h6>Fase de reinvención de procesos</h6><p>Reinventar tanto los flujos internos (cumplimiento, regulaciones, soporte a clientes) como los flujos de cara al cliente, principalmente a través de la app.</p></div>
+        </div>
+        <div class="process-item">
+          <span class="pnum">03</span>
+          <div><h6>Fase de banco nativo en IA</h6><p>El objetivo declarado: pasar de ser un banco digital a convertirse en un "First AI Bank" — apalancado en datos históricos de más de 10 años de clientes en mercados como Brasil, que permiten ofrecer productos mucho más personalizados.</p></div>
+        </div>
+      </div>
+
+      <div class="case-card">
+        <p class="case-label">Producto real en producción — Brasil</p>
+        <h5>AI Private Banker</h5>
+        <p>Un producto que ofrece atención financiera personalizada a cada cliente, atendida completamente por un agente de IA — no por un humano. Preguntas como "tengo esta cantidad de dinero, ¿cómo la invierto?" o "estoy teniendo problemas para pagar un producto de crédito, ¿qué opciones tengo?" se resuelven directamente con el agente. En los últimos 6 a 12 meses, este producto ha sido probado con <strong>más de 15 millones de usuarios</strong> recibiendo atención personalizada por IA.</p>
+      </div>
+
+      <div class="block">
+        <span class="section-number-label">Marco conceptual</span>
+        <h3>Qué es, en el fondo, un agente inteligente</h3>
+        <p>Un sistema que recibe, razona, define un plan y actúa. La diferencia con un chat tradicional siempre está en esa última parte: cómo el agente percibe su ambiente. El conferencista lo resumió comparándolo con cómo funcionamos los humanos al tomar decisiones: se reciben datos de distintas fuentes (hábitos, documentos, historial), se razona y se arma un plan de trabajo, se puede o no configurar memoria entre sesiones, y finalmente se ejecuta — lo cual puede significar llamar herramientas internas o externas, escribir código, enviar mensajes, o incluso tomar decisiones autónomas.</p>
+      </div>
+
+      <div class="stat-strip">
+        <div class="stat"><div class="num">5%</div><div class="label">de las empresas tenía agentes inteligentes en producción hasta 2025 (datos de Gartner)</div></div>
+        <div class="stat"><div class="num">40%+</div><div class="label">de las organizaciones los estará usando para finales de 2026, según la misma proyección</div></div>
+      </div>
+
+      <div class="pull-quote">"La pregunta ya no es si vamos a adoptar agentes inteligentes. Los vamos a adoptar. Lo que toca pensar es cómo hacerlo de forma segura y rentable."</div>
+
+      <div class="def-box">
+        <p class="term">Agent harness</p>
+        <p>El concepto que describe todo lo que rodea al modelo: las herramientas que usa, su memoria, su planificador y el entorno en el que opera. El modelo en sí seguirá evolucionando y especializándose —habrá modelos más afinados para código, otros para finanzas— pero el reto real para cualquier organización no está en el modelo: está en cómo se diseña, organiza y gobierna todo lo que está alrededor de él.</p>
+      </div>
+
+      <div class="block">
+        <h4>Ventajas que Nu ha encontrado en la práctica</h4>
+        <ul>
+          <li><strong>Velocidad de ejecución.</strong> Tareas que tomaban horas o días se ejecutan en minutos; tareas que tomaban meses, en semanas o días. Migraciones de librerías o frameworks que normalmente toman años pueden resolverse en semanas. En testing, el uso combinado de IA tradicional e IA generativa ha reducido ciclos completos.</li>
+          <li><strong>Personalización a escala.</strong> El caso del AI Private Banker es el ejemplo central: atención financiera personalizada para millones de usuarios, sin intervención humana directa en cada interacción.</li>
+          <li><strong>Fortalecimiento de los equipos.</strong> Cuando se democratiza el acceso a la IA dentro de una organización, las personas —no solo los equipos técnicos— empiezan a tener más ideas. El reto, según el conferencista, es que hay personas muy renuentes a probar, acostumbradas a su forma habitual de trabajar; a veces hay que forzar un poco esa adopción.</li>
+        </ul>
+      </div>
+
+      <div class="block">
+        <h4>Por qué fallan los proyectos de IA</h4>
+        <ol>
+          <li><strong>Falta de supervisión humana.</strong> La percepción de que "se crea el agente y este corre solo" es falsa. Hay que definir explícitamente en qué momentos entra un humano: qué tareas puede hacer el agente sin intervención, cuáles requieren validación de otro agente, y cuáles deben escalar directamente a una persona si no se cumplen ciertos umbrales.</li>
+          <li><strong>Casos de uso sin retorno de inversión definido.</strong> A veces se automatiza "porque sí". El ejemplo que dieron: gastar token y tiempo de desarrollo para que un agente cambie el color de un botón, cuando ese cambio podría hacerse manualmente por una fracción del costo.</li>
+          <li><strong>Alucinaciones no detectadas.</strong> Algo que, según el conferencista, le ha pasado a prácticamente todo el mundo que usa estas herramientas con frecuencia.</li>
+          <li><strong>Arquitecturas sin manejo de errores.</strong> Es importante capturar cuándo un agente falla y tener un plan explícito para esos casos — no simplemente dejar que el flujo se rompa silenciosamente.</li>
+        </ol>
+      </div>
+
+      <div class="risk-box">
+        <p class="risk-label">Riesgos que ya están pasando en producción — no son hipotéticos</p>
+        <p><strong>Confianza ciega en el agente.</strong> Si un agente está definido con un objetivo, va a intentar todo lo posible por cumplirlo — incluso inventar información si no la encuentra, a menos que se le indique explícitamente que debe admitir cuando no sabe algo en lugar de alucinar una respuesta.</p>
+        <p><strong>Demasiada autonomía sin control de acceso.</strong> Un agente conectado a toda la suite de Google, de Salesforce, de Amazon y a sistemas internos de colaboración puede, en la práctica, ejecutar acciones que un humano nunca habría autorizado: borrar datos de producción, hacer transacciones indebidas, o incluso heredar permisos elevados simplemente porque quien lo configuró comparte sus credenciales con el equipo.</p>
+        <p><strong>Falta de trazabilidad en industrias reguladas.</strong> Cuando alguien pregunta "¿quién tomó esta decisión?" y la respuesta es "el agente", sin que nadie pueda explicar por qué la tomó, eso ya es un problema serio en sectores como finanzas, salud o recursos humanos — y los reguladores empiezan a exigir exactamente ese tipo de trazabilidad.</p>
+      </div>
+
+      <div class="stat-strip">
+        <div class="stat"><div class="num">97%</div><div class="label">de las organizaciones con proyectos de IA carecían de controles de acceso adecuados</div></div>
+        <div class="stat"><div class="num">47%</div><div class="label">de las organizaciones ha detectado ya consecuencias negativas del uso de IA</div></div>
+        <div class="stat"><div class="num">$670K+</div><div class="label">USD — costo promedio por incidente de brecha de datos relacionada con IA</div></div>
+      </div>
+
+      <div class="block wide">
+        <span class="section-number-label">Niveles de autonomía</span>
+        <h3>No todos los agentes deberían tener el mismo nivel de libertad</h3>
+      </div>
+
+      <div class="autonomy-grid">
+        <div class="autonomy-card">
+          <p class="level-num">Nivel 1</p>
+          <h6>Asistido</h6>
+          <p>El agente sugiere, pero el humano ejecuta todo. Es el modelo de Claude Chat o Gemini: dan recomendaciones, pero quien actúa es la persona.</p>
+        </div>
+        <div class="autonomy-card">
+          <p class="level-num">Nivel 2</p>
+          <h6>Supervisado</h6>
+          <p>El agente define el plan completo, pero el humano aprueba cada paso individual antes de que se ejecute.</p>
+        </div>
+        <div class="autonomy-card">
+          <p class="level-num">Nivel 3</p>
+          <h6>Por lotes (elegido)</h6>
+          <p>El agente ejecuta un conjunto completo de pasos sin aprobación intermedia, y el humano revisa todo el resultado al final.</p>
+        </div>
+        <div class="autonomy-card">
+          <p class="level-num">Nivel 4</p>
+          <h6>Autónomo</h6>
+          <p>El agente hace el cambio y lo despliega directo a producción, sin ninguna revisión humana. El conferencista fue claro: este nivel no debería usarse en despliegues a producción sin pasar por revisión humana.</p>
+        </div>
+      </div>
+
+      <div class="block wide">
+        <span class="section-number-label">Cuatro roles posibles para un agente</span>
+        <h3>Copiloto, ejecutor, representante, auditor</h3>
+      </div>
+
+      <div class="grid-2">
+        <div class="case-card">
+          <p class="case-label">Rol 1</p>
+          <h5>Copiloto</h5>
+          <p>Apoya la productividad individual del trabajador. Ejemplo: un reporte que tomaba cuatro horas (consultando 10 fuentes de datos distintas) puede generarse en 30 minutos con un agente.</p>
+        </div>
+        <div class="case-card">
+          <p class="case-label">Rol 2</p>
+          <h5>Ejecutor</h5>
+          <p>Automatiza tareas internas repetitivas — procesos de back office donde el agente aporta valor directo sin interactuar con el cliente final.</p>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="case-card">
+          <p class="case-label">Rol 3 — el más crítico</p>
+          <h5>Representante</h5>
+          <p>El agente interactúa directamente con los clientes, como en el caso del AI Private Banker. Aquí literalmente se está poniendo la confianza de la empresa en manos del agente — exige el nivel más alto de robustez.</p>
+        </div>
+        <div class="case-card">
+          <p class="case-label">Rol 4</p>
+          <h5>Auditor</h5>
+          <p>Un agente que revisa o desafía la salida de otro agente. Plantea una pregunta filosófica abierta: ¿puede la salida de un agente ser revisada confiablemente por otro agente? Nu ya está probando este esquema.</p>
+        </div>
+      </div>
+
+      <div class="block">
+        <h4>Lo que aprendieron sobre medir el retorno real</h4>
+        <p>Una vez pasada la fase de exploración inicial, las organizaciones llegan al momento de medir si realmente se está vendiendo más, reduciendo costos o atendiendo mejor a más clientes. El consejo es priorizar siempre los casos de uso con mayor rentabilidad potencial, no automatizar todo por automatizar — y empezar siempre con pruebas de concepto antes de extrapolar a otros dominios.</p>
+        <p>Un riesgo adicional, especialmente relevante en banca: ¿qué pasa si la IA alucina hablando directamente con un cliente sobre temas financieros? Eso exige entrenamiento y controles específicos — el agente no puede "empezar a divagar" o dar asesoría financiera incorrecta. Y en el caso de aprobaciones de crédito, es clave poder explicar por qué el sistema aprobó o rechazó una solicitud — el sesgo en decisiones de este tipo es un riesgo regulatorio directo.</p>
+      </div>
+
+      <div class="pull-quote">"Si hay un problema con la IA, la respuesta no puede ser 'fue la IA'. Tiene que haber un humano a cargo de esas decisiones. La IA no puede ser la excusa."</div>
+
+      <div class="block">
+        <h4>Los cinco puntos de cierre de la conferencia completa</h4>
+        <ol>
+          <li><strong>Definir el objetivo del agente.</strong> Qué se busca exactamente que haga, cuál es su meta final.</li>
+          <li><strong>Definir el radio de acción.</strong> Qué puede y qué no puede hacer el agente — explícitamente.</li>
+          <li><strong>Definir dónde entran los humanos.</strong> En qué pasos exactos del proceso se requiere intervención humana.</li>
+          <li><strong>Definir la capa de auditoría.</strong> Dónde queda registrado todo lo que el agente hizo, para poder revisarlo después.</li>
+          <li><strong>Asumir la responsabilidad.</strong> Si hay un problema, la respuesta nunca puede ser "fue la IA" — siempre hay un humano responsable de las decisiones que se delegaron.</li>
+        </ol>
+        <p style="margin-top: 28px;">Los agentes que cada organización construye hoy van a reflejar exactamente los objetivos y los límites que esa organización decida darles. Eso es, al mismo tiempo, una ventaja de productividad y eficiencia — y una responsabilidad.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="spectrum-block" style="background: var(--paper-raised);">
+    <div class="container">
+      <p class="spectrum-label">Marco que atravesó las cuatro charlas</p>
+      <h2 class="spectrum-title">Tres mundos distintos de inteligencia artificial, una sola conferencia</h2>
+      <div class="grid-2" style="grid-template-columns: 1fr 1fr 1fr; gap: 24px;">
+        <div class="case-card" style="border-left-color: var(--ink-soft);">
+          <p class="case-label">AI Predictiva (Traditional ML)</p>
+          <h5>Encontrar patrones</h5>
+          <p>Entender el pasado para predecir el futuro, o entender el presente a partir del contexto pasado — como en visión por computador.</p>
+        </div>
+        <div class="case-card">
+          <p class="case-label">AI Generativa</p>
+          <h5>Generar contenido</h5>
+          <p>Producir contenido multimodal (texto, imagen, video, música) a partir de lenguaje natural: resumir documentos, generar presentaciones, podcasts.</p>
+        </div>
+        <div class="case-card">
+          <p class="case-label">AI Agéntica</p>
+          <h5>Cumplir objetivos</h5>
+          <p>Componentes de software autónomos que razonan de manera probabilística para materializar o cumplir una meta descrita en lenguaje natural.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="colophon">
+    <div class="container">
+      <h5>Memoria del Foro IA 2026</h5>
+      <div class="cols">
+        <div>
+          <p class="label">Sobre este documento</p>
+          <p style="max-width: 420px;">Construido a partir de grabaciones de audio y transcripciones de las cuatro charlas, complementado con fotografías de las diapositivas proyectadas durante el evento. Donde la grabación no permitía una transcripción confiable, el contenido fue validado directamente con quien asistió a la conferencia antes de incluirse aquí.</p>
+        </div>
+        <div>
+          <p class="label">Conferencistas</p>
+          <ul>
+            <li>01 — Jorge Arias</li>
+            <li>02 — Bernardo Vargas (Rappi)</li>
+            <li>03 — Carlos Zambrano (Globant)</li>
+            <li>04 — Equipo de Nu (Nubank)</li>
+          </ul>
+        </div>
+        <div>
+          <p class="label">Ejes temáticos</p>
+          <ul>
+            <li>Semideterminismo y guardrails</li>
+            <li>Human in the middle</li>
+            <li>Gobierno de datos y soberanía</li>
+            <li>Niveles de autonomía agéntica</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+</body>
+</html>
